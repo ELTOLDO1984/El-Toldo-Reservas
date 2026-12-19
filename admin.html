@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Reservas - El Toldo</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="contenedor contenedor-admin">
+    <header class="marca">
+      <h1>EL TOLDO</h1>
+      <p class="submarca">PANEL DE RESERVAS</p>
+      <div class="linea-dorada"></div>
+    </header>
+
+    <!-- BLOQUE 1: LOGIN (se oculta al iniciar sesión) -->
+    <section id="vista-login" class="caja-login">
+      <form id="form-login">
+        <label>Correo administrador
+          <input type="email" id="login-email" required placeholder="admin@eltoldo.cl">
+        </label>
+        <label>Contraseña
+          <input type="password" id="login-pass" required placeholder="••••••••">
+        </label>
+        <button type="submit">Ingresar</button>
+        <p id="login-error" class="texto-error"></p>
+      </form>
+    </section>
+
+    <!-- BLOQUE 2: PANEL REAL (oculto por defecto) -->
+    <section id="vista-panel" class="oculto">
+      <div class="barra-superior">
+        <span id="usuario-activo"></span>
+        <button id="btn-salir" class="btn-salir">Cerrar sesión</button>
+      </div>
+
+      <div class="filtros">
+        <button class="btn-filtro activo" data-filtro="pendiente">⏳ Pendientes</button>
+        <button class="btn-filtro" data-filtro="aprobada">✅ Aprobadas</button>
+        <button class="btn-filtro" data-filtro="rechazada">❌ Rechazadas</button>
+        <button class="btn-filtro" data-filtro="todas">📋 Todas</button>
+      </div>
+
+      <section id="lista-reservas" class="grid-reservas">
+        <p class="texto-vacio">Cargando reservas...</p>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservar Mesa</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <main class="contenedor">
+    <header class="marca">
+      <h1>EL TOLDO</h1>
+      <p class="submarca">PARRILLADAS</p>
+      <div class="linea-dorada"></div>
+      <p class="titulo-seccion">Reserva tu mesa</p>
+    </header>
+
+    <form id="form-reserva">
+      <!-- Datos del cliente -->
+      <label>Nombre completo
+        <input type="text" id="nombre" required placeholder="Ej: Juan Pérez">
+      </label>
+
+      <label>WhatsApp / Teléfono
+        <input type="tel" id="telefono" required placeholder="+56912345678">
+      </label>
+
+      <!-- Fecha y cantidad -->
+      <div class="fila">
+        <label>Fecha
+          <input type="date" id="fecha" required>
+        </label>
+        <label>Personas
+          <input type="number" id="personas" min="1" max="30" value="2" required>
+        </label>
+      </div>
+
+      <!-- Horario normal (12:00 a 17:30) + Opción extendida -->
+      <label>Horario de llegada
+        <select id="hora-select" required>
+          <option value="12:00">12:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+          <option value="17:30">17:30</option>
+          <option value="otro">Otro (Horario extendido)</option>
+        </select>
+      </label>
+
+      <!-- Bloque oculto: solo aparece si eligen "Otro" -->
+      <div id="bloque-extendido" class="oculto aviso-extendido">
+        <label>Especifica la hora deseada (Horario extendido)
+          <input type="time" id="hora-custom">
+        </label>
+        <small>* Sujeto a confirmación por ser fuera de horario habitual.</small>
+      </div>
+
+      <!-- Área y Fumar -->
+      <div class="fila">
+        <label>Área
+          <select id="area">
+            <option value="01 - INTERIOR">Adentro (Salón)</option>
+            <option value="02 - PATIO">Afuera (Patio)</option>
+          </select>
+        </label>
+        <label>¿Zona fumadores?
+          <select id="fumar">
+            <option value="No">No</option>
+            <option value="Sí">Sí</option>
+            <option value="Indistinto">Indistinto</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Tipo de evento (calza con Soft Restaurant + tus extras) -->
+      <label>Tipo de reservación
+        <select id="tipo">
+          <option value="01 - CUMPLEAÑOS">Cumpleaños</option>
+          <option value="02 - REUNION EMPRESA">Reunión Empresa</option>
+          <option value="MATRIMONIO">Matrimonio</option>
+          <option value="BAUTISMO">Bautismo</option>
+          <option value="OTRO">Otro / Cena normal</option>
+        </select>
+      </label>
+
+      <!-- Observaciones -->
+      <label>Observaciones (opcional)
+        <textarea id="observaciones" rows="3" placeholder="Ej: Silla de bebé, mesa cerca de la ventana..."></textarea>
+      </label>
+
+      <button type="submit" id="btn-enviar">Enviar solicitud</button>
+      <p id="mensaje-estado"></p>
+    </form>
+
+    <!-- PEGAR JUSTO DESPUÉS DE </form> -->
+    <section id="vista-comprobante" class="oculto">
+      <!-- ESTA CAJA ES LA QUE SE CONVIERTE EN IMAGEN -->
+      <div id="ticket-captura" class="ticket">
+        <p class="ticket-marca">EL TOLDO <span>PARRILLADAS</span></p>
+        <h2>Solicitud de Reserva</h2>
+        <p class="subtitulo">⏳ Pendiente de confirmación</p>
+        <hr>
+        <div id="datos-ticket"></div>
+        <hr>
+        <p class="ticket-pie">📍 Panamericana Sur Km 28, Salida Lo Herrera • 📞 +569 3384 1728</p>
+      </div>
+
+      <!-- BOTONES DE ACCIÓN (no salen en la captura) -->
+      <div class="acciones-ticket">
+        <button type="button" id="btn-descargar">📥 Descargar imagen</button>
+        <button type="button" id="btn-compartir" class="btn-secundario">📤 Compartir</button>
+        <button type="button" id="btn-verCarta" class="btn-verCarta">🍽️ Ver la carta</button>
+        <button type="button" id="btn-nueva" class="btn-texto">Hacer otra reserva</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIBRERÍA PARA CONVERTIR HTML A IMAGEN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

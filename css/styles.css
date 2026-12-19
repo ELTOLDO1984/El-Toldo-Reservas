@@ -1,0 +1,339 @@
+/* === PALETA EL TOLDO (MODIFICA AQUÍ SI QUIERES AJUSTAR TONOS) === */
+:root {
+  --fondo-oscuro: #111111;      /* Negro carbón de fondo */
+  --tarjeta-oscura: #1c1b1a;    /* Gris muy oscuro del formulario */
+  --input-fondo: #262523;       /* Fondo de los campos */
+  --dorado: #e0b354;            /* Dorado de la tarjeta */
+  --dorado-hover: #c99b3c;      /* Dorado al pasar el mouse */
+  --blanco-hueso: #f3f1ed;      /* Texto principal */
+  --texto-suave: #a8a29e;       /* Etiquetas y subtítulos */
+  --borde-sutil: #363432;       /* Bordes de los inputs */
+}
+
+body {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  background: var(--fondo-oscuro);
+  color: var(--blanco-hueso);
+  margin: 0;
+  padding: 20px 16px;
+}
+
+/* === CAJA CENTRAL === */
+.contenedor {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--tarjeta-oscura);
+  padding: 28px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(224, 179, 84, 0.35); /* Borde dorado sutil */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* === ENCABEZADO DE MARCA === */
+.marca {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.marca h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 3px;
+  margin: 0;
+  color: var(--blanco-hueso);
+}
+
+.submarca {
+  font-size: 12px;
+  letter-spacing: 6px;
+  margin: 4px 0 14px;
+  color: var(--dorado);
+  font-weight: 600;
+}
+
+.linea-dorada {
+  width: 60px;
+  height: 2px;
+  background: var(--dorado);
+  margin: 0 auto 14px;
+}
+
+.titulo-seccion {
+  margin: 0;
+  font-size: 14px;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* === CAMPOS DEL FORMULARIO === */
+label {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dorado);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 12px;
+  margin-top: 5px;
+  background: var(--input-fondo);
+  color: var(--blanco-hueso);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 14px;
+  font-family: inherit;
+  color-scheme: dark; /* Hace que el ícono del calendario y reloj se vean blancos */
+}
+
+/* Resalte dorado al escribir en un campo */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--dorado);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* === AVISO HORARIO EXTENDIDO === */
+.aviso-extendido {
+  background: rgba(224, 179, 84, 0.12);
+  border: 1px solid var(--dorado);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.aviso-extendido small {
+  color: var(--blanco-hueso);
+  font-weight: 400;
+}
+
+/* === BOTONES === */
+button {
+  width: 100%;
+  padding: 13px;
+  background: var(--dorado);
+  color: #111111; /* Texto oscuro para alto contraste sobre dorado */
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover { background: var(--dorado-hover); }
+
+.acciones-ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-secundario {
+  background: #1f7a3e;
+  color: #ffffff;
+}
+.btn-secundario:hover { background: #176130; }
+
+.btn-verCarta {
+  background: transparent;
+  color: var(--dorado);
+  border: 1px solid var(--dorado);
+}
+.btn-verCarta:hover { background: rgba(224, 179, 84, 0.15); }
+
+.btn-texto {
+  background: transparent;
+  color: var(--texto-suave);
+  border: 1px solid var(--borde-sutil);
+}
+.btn-texto:hover { background: #262523; }
+
+/* === COMPROBANTE (LA CAPTURA PNG) === */
+.ticket {
+  background: #141413;
+  border: 2px solid var(--dorado);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.ticket-marca {
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin: 0 0 6px;
+  color: var(--blanco-hueso);
+}
+
+.ticket-marca span {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--dorado);
+}
+
+.ticket h2 {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--blanco-hueso);
+}
+
+.ticket .subtitulo {
+  margin: 0 0 12px;
+  text-align: center;
+  color: var(--dorado);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ticket hr {
+  border: none;
+  border-top: 1px dashed rgba(224, 179, 84, 0.4);
+  margin: 12px 0;
+}
+
+.ticket p {
+  margin: 7px 0;
+  font-size: 14px;
+  color: var(--blanco-hueso);
+}
+
+.ticket strong { color: var(--dorado); }
+
+.ticket-pie {
+  text-align: center;
+  font-size: 11px !important;
+  color: var(--texto-suave) !important;
+  margin-top: 10px !important;
+}
+
+.oculto { display: none; }
+
+/* === ESTILOS DEL PANEL ADMIN === */
+.contenedor-admin { max-width: 900px; }
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.btn-filtro {
+  width: auto;
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 13px;
+  background: var(--input-fondo);
+  color: var(--blanco-hueso);
+  border: 1px solid var(--borde-sutil);
+}
+
+.btn-filtro.activo {
+  background: var(--dorado);
+  color: #111111;
+  border-color: var(--dorado);
+}
+
+/* Grilla responsiva de tarjetas */
+.grid-reservas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card-reserva {
+  background: #141413;
+  border: 1px solid var(--borde-sutil);
+  border-left: 4px solid var(--dorado); /* Color por defecto: pendiente */
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Color del borde según estado */
+.card-reserva.estado-aprobada { border-left-color: #22c55e; }
+.card-reserva.estado-rechazada { border-left-color: #ef4444; opacity: 0.75; }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-header h3 { margin: 0; font-size: 16px; color: var(--blanco-hueso); }
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  background: rgba(224, 179, 84, 0.2);
+  color: var(--dorado);
+}
+
+.badge-extendido {
+  background: #92400e;
+  color: #fef3c7;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.card-datos p { margin: 4px 0; font-size: 13px; color: var(--blanco-hueso); }
+.card-datos strong { color: var(--dorado); }
+
+.acciones-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.acciones-card button { padding: 8px; font-size: 12px; }
+.btn-aprobar { background: #16a34a; color: #fff; }
+.btn-rechazar { background: #dc2626; color: #fff; }
+.btn-wsp { background: #25d366; color: #111; grid-column: span 2; }
+.btn-borrar { background: transparent; color: var(--texto-suave); border: 1px solid var(--borde-sutil); grid-column: span 2; }
+
+.texto-vacio { grid-column: 1 / -1; text-align: center; color: var(--texto-suave); }
+
+/* === LOGIN Y BARRA ADMIN === */
+.caja-login { max-width: 360px; margin: 0 auto; }
+.texto-error { color: #ef4444; font-size: 13px; text-align: center; margin-top: 10px; }
+
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.btn-salir {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--dorado);
+  border: 1px solid var(--dorado);
+}
