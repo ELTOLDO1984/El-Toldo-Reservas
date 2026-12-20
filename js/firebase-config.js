@@ -7,13 +7,13 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-aut
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyABoE2Nb6hrNmPBpXh43-nogRHx9qmbUCI",
-  authDomain: "appeltoldoreservas.firebaseapp.com",
-  projectId: "appeltoldoreservas",
-  storageBucket: "appeltoldoreservas.firebasestorage.app",
-  messagingSenderId: "22506602392",
-  appId: "1:22506602392:web:abcd5bbbe36fae78f1f5ed",
-  measurementId: "G-SNV508QV2P"
+  apiKey: "AIzaSyCkCfWaF_6I16qeKe4-EueBysMObDsO2Jk",
+  authDomain: "appeltoldoreserva.firebaseapp.com",
+  projectId: "appeltoldoreserva",
+  storageBucket: "appeltoldoreserva.firebasestorage.app",
+  messagingSenderId: "670451958931",
+  appId: "1:670451958931:web:170a91ba7ee02442d2b966",
+  measurementId: "G-SCDJLE5JJZ"
 };
 
 // Initialize Firebase
